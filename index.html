@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Match a payment to one or two open invoices in your browser. See every exact alternative before relying on a remittance reference. No uploads or account.">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src data:">
+<title>Paircheck · Invoice matching</title>
+<style>
+:root{--ink:#152b39;--blue:#2053bb;--paper:#eef3f6;--white:#fff;--green:#0b6857;--gold:#f8ce67;--soft:#d3e0e7;--muted:#4e6576;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 'Segoe UI',system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:none;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #3971e4;outline-offset:3px}
+header,main,footer{width:min(1090px,92%);margin-inline:auto}
+header,header>div,nav,footer,.bar,.heading,.right,.btns,.tip,.ribbon{display:flex;align-items:center}
+header,footer,.bar,.heading{justify-content:space-between}
+header{min-height:83px;border-bottom:1px solid #bfced7}
+header>div{gap:10px}
+header strong{letter-spacing:-.055em;font-size:23px}
+svg{vertical-align:middle}
+.logo{width:34px}
+.local{font-size:13px;color:var(--muted)}
+nav{gap:24px}
+nav button,.quiet{color:var(--blue);font-size:14px;min-height:38px;padding:3px}
+main{padding:40px 0 23px}
+h1{font:650 clamp(35px,4.3vw,60px)/1.05 'Trebuchet MS','Segoe UI',sans-serif;letter-spacing:-.055em;margin:0}
+.lead{color:var(--muted);font-size:17px;margin:14px 0 31px}
+.split{display:grid;grid-template-columns:.86fr 1.14fr;align-items:stretch;background:var(--white);border:1px solid #cad8e1;border-radius:18px;overflow:hidden;box-shadow:0 7px 24px #1e3c5112}
+form,aside{padding:28px 32px}
+aside{background:#f8fbfc;border-left:1px dashed #a3bac8;display:flex;flex-direction:column;gap:14px;min-width:0}
+h2,h3,p{margin:0}
+h2{font-size:20px;letter-spacing:-.036em}
+h3{line-height:1.22;font-size:clamp(22px,2.5vw,33px);letter-spacing:-.034em}
+label{font-weight:600;font-size:14px;display:block}
+.amount{display:flex;background:#fff;border:1.5px solid #b2c4d0;border-radius:9px;margin-top:6px}
+#sum{font:600 27px/1.25 var(--mono);padding:11px 13px;min-width:0;flex:1;background:transparent;border:0;width:100%}
+select{background:#eef4fa;border:0;border-left:1px solid #b2c4d0;padding:0 11px;font-size:14px;border-radius:0 8px 8px 0;font-weight:600;max-width:110px}
+.row{margin-top:20px}
+.hint,.help{font-size:13px;color:var(--muted);margin:2px 0 9px}
+.help{font-size:14px;margin:0}
+#invoices,#refs{width:100%;resize:vertical;font:16px/1.65 var(--mono);border:1.5px solid #b2c4d0;padding:9px 13px;border-radius:8px;display:block}
+#invoices{background:repeating-linear-gradient(#fff,#fff 26.4px,#f4f8fb 26.4px,#f4f8fb 52.8px) 0 9px;height:129px;white-space:pre}
+#refs{resize:none;margin:6px 0;padding:8px 12px}
+.btns{gap:15px;margin-top:21px}
+.action{font-size:15px;background:var(--blue);color:white;border-radius:9px;min-height:46px;padding:9px 18px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex:1}
+.action:hover{background:#143f96}
+.quiet:hover,a:hover,nav button:hover{text-decoration:underline}
+.right{gap:5px}
+.pill{border-radius:20px;padding:5px 11px;font-size:12px;background:#fff1c9;color:#734504;font-weight:700;letter-spacing:.02em}
+.pill[data-state="verified"]{background:#dcf2e9;color:var(--green)}
+.pill[data-state="unknown"]{background:#e3edfa;color:#204c8b}
+.pill[data-state="error"]{background:#ffe1e1;color:#842424}
+.menu{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.menu button{padding:5px 9px;background:#fff;border:1px solid var(--soft);font-size:13px;color:var(--blue);border-radius:6px}
+.menu button:hover{background:#edf4ff;border-color:#9fb9f3}
+#pairs{display:grid;gap:13px;max-height:335px;overflow-y:auto;padding:1px 3px 1px 0}
+.ticket{position:relative;border:1px solid var(--soft);background:white;padding:13px 16px 15px;border-radius:11px;box-shadow:0 2px 2px #08284204}
+.ticket.confirm{border-color:var(--green)}
+.line{font:14px/1.45 var(--mono);display:flex;align-items:baseline;gap:9px;color:#3c576b;flex-wrap:wrap}
+.line b{font-size:16px;font-weight:600;color:var(--ink);overflow-wrap:anywhere;min-width:0}
+.line .tot{margin-left:auto;font-size:15px;font-weight:650;color:var(--ink)}
+.strip{margin-top:9px;display:flex;min-height:43px;overflow:hidden;border-radius:6px}
+.strip>div{flex-shrink:1;min-width:10%;display:flex;align-items:center;justify-content:center;gap:7px;overflow:hidden;background:var(--blue);color:white;font:600 16px var(--mono);padding:4px 0}
+.strip>div+div{background:#aeccf7;color:#143768;border-left:3px solid white}
+.strip>div>small{font:700 12px 'Segoe UI',sans-serif}
+.ticket:nth-child(even) .strip>div:first-child{background:#0e6b73}
+.ticket:nth-child(even) .strip>div+div{color:#05414d;background:#a5dfde}
+.strip .minor{font-size:12px}
+.tag{color:var(--muted);font-size:14px;line-height:1.5}
+.ribbon{padding:12px 15px;gap:12px;background:#e9f1fa;border-radius:9px;font-size:14px;color:#294765}
+.ribbon svg{flex-shrink:0}
+#ledger{margin-top:auto;border-top:1px solid var(--soft);padding-top:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#ledger span{font:600 14px var(--mono)}
+#export{font-size:13px}
+#export:disabled{opacity:.5;cursor:default}
+#export:disabled:hover{text-decoration:none}
+footer{font-size:13px;color:#415969;gap:15px;padding:0 1px 24px;flex-wrap:wrap}
+a{color:var(--blue);text-decoration:none;font-weight:600}
+#alert{color:#963319;margin-top:10px;font-size:14px}
+#alert:empty{display:none}
+#n{color:var(--muted);font:14px var(--mono)}
+details{font-size:14px;padding:16px 2px 0;color:var(--muted)}
+summary{cursor:pointer;width:fit-content}
+details p{margin-top:8px;max-width:80ch}
+html:lang(zh-CN) h1{letter-spacing:-.025em;font-size:clamp(34px,4.2vw,51px)}
+@media(max-width:840px){form,aside{padding:24px 22px}main{padding-top:30px}.split{grid-template-columns:.94fr 1.06fr}}
+@media(max-width:720px){.split{display:block}aside{border-top:1px dashed #a3bac8;border-left:0}header{min-height:60px}nav{gap:14px}.local{font-size:0}.local svg{width:17px}main{padding-top:25px}.lead{font-size:15px;margin:9px 0 20px}.ticket{padding:12px}.strip>div{font-size:14px}.line{gap:7px}.line b{font-size:14px}form,aside{padding:22px 18px}footer{display:block}footer a{display:inline-block;margin-bottom:6px}#ledger{margin-top:6px}h1{font-size:34px}#invoices{height:126px}.row{margin-top:15px}#pairs{max-height:500px}}
+</style>
+</head>
+<body>
+<header>
+ <div><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2053bb"/><g fill="none" stroke-width="4" stroke-linecap="round"><path stroke="white" d="M8 11H18M25 11H28M8 24H12M19 24H28"/><path stroke="#f8ce67" d="M23 7L14 29"/></g></svg><strong>Paircheck</strong></div>
+ <nav><span class="local"><svg width="15" height="17" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="7" width="12" height="9" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v3"/></svg> <span data-t="local">Local only · No uploads</span></span><button type="button" id="lang">中文</button></nav>
+</header>
+<main>
+<h1 data-t="title">Which invoices add up?</h1>
+<p class="lead" data-t="intro">Check one payment against open invoices from the same customer, in the same currency.</p>
+<section class="split" aria-label="Invoice matcher">
+<form id="form" novalidate>
+ <div class="heading"><h2 data-t="input">Payment details</h2><button type="button" id="reset" class="quiet" data-t="reset">Reset example</button></div>
+ <div class="row">
+ <label for="sum" data-t="incoming">Amount received</label>
+ <div class="amount"><input id="sum" inputmode="decimal" value="12.00" maxlength="28" autocomplete="off" spellcheck="false"><select id="asset" aria-label="Currency"><option>USDC</option><option>USD</option><option>EUR</option><option>CNY</option><option>USDT</option><option>GBP</option><option>JPY</option></select></div>
+ </div>
+ <div class="row"><div class="bar"><label for="invoices" data-t="invoices">Open invoices</label><span id="n"></span></div>
+ <p class="hint" id="how" data-t="format">One ID and amount per line. Use a comma, tab or space.</p>
+ <textarea id="invoices" maxlength="15000" spellcheck="false" aria-describedby="how" autocomplete="off">A     7.00
+B     5.00
+C     8.00
+D     4.00</textarea>
+ </div>
+ <div class="row"><label for="refs" data-t="refs">Confirmed invoice IDs (optional)</label><input id="refs" placeholder="C, D" autocomplete="off" maxlength="200" spellcheck="false"><p class="hint" data-t="source">Only use IDs from a verified payment reference.</p></div>
+ <div class="btns"><button id="run" class="action" type="submit"><span data-t="run">Find matches</span><span aria-hidden="true">→</span></button><button type="button" id="clear" class="quiet" data-t="clear">Clear</button></div>
+ <p id="alert" role="alert"></p>
+</form>
+<aside id="review" aria-live="polite">
+ <div class="heading"><h2 data-t="review">Match review</h2><span class="pill" id="state"></span></div>
+ <h3 id="result"></h3>
+ <p id="text" class="tag"></p>
+ <div id="pairs"></div>
+ <div id="tip" class="ribbon"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 5.8v1.5"/></svg><span id="why"></span></div>
+ <div class="menu" id="examples"><button type="button" id="use" data-t="use">Try verified C + D</button><button type="button" id="reverse" data-t="reverse">Reverse rows</button></div>
+ <div id="ledger"><span id="hold"></span><button id="export" class="quiet" data-t="export">Save JSON ↓</button></div>
+</aside>
+</section>
+<details><summary data-t="limits">What does this check cover?</summary>
+<p data-t="help">Checks single invoices and pairs among up to 100 positive open amounts. Exact decimal math to six places. A single candidate still needs confirmation. The reference is supplied by you and is not authenticated here. Nothing is saved or posted to a ledger.</p>
+<p data-t="help2">No fees, partial payments, currency conversions or competition between different payments are considered. To avoid sharing sensitive data, use invoice aliases. The downloaded JSON contains the IDs and amounts you entered.</p>
+</details>
+</main>
+<footer><a href="https://github.com/skyxy13/receipt-pair-check" rel="noreferrer" data-t="repo">Source &amp; batch tools ↗</a><span data-t="credit">Ledger Wren · Free browser edition · Works offline</span></footer>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const copy={
+ local:['Local only · No uploads','仅在本机处理，不上传'],
+ title:['Which invoices add up?','这笔钱对应哪些单据？'],
+ intro:['Check one payment against open invoices from the same customer, in the same currency.','输入一笔收款和同一客户、同一币种的待核单据，查看所有单张或两张组合。'],
+ input:['Payment details','收款信息'],reset:['Reset example','重置示例'],incoming:['Amount received','到账金额'],invoices:['Open invoices','待核单据'],
+ format:['One ID and amount per line. Use a comma, tab or space.','每行一条，编号与金额用逗号、制表符或空格隔开。'],
+ refs:['Confirmed invoice IDs (optional)','已核实的单据编号（可选）'],source:['Only use IDs from a verified payment reference.','仅填写付款凭据中明确列出的编号。'],
+ run:['Find matches','查找匹配'],clear:['Clear','清空'],review:['Match review','核对结果'],export:['Save JSON ↓','保存 JSON ↓'],use:['Try verified C + D','试用凭据 C + D'],reverse:['Reverse rows','颠倒行序'],
+ limits:['What does this check cover?','核对范围及限制'],help:['Checks single invoices and pairs among up to 100 positive open amounts. Exact decimal math to six places. A single candidate still needs confirmation. The reference is supplied by you and is not authenticated here. Nothing is saved or posted to a ledger.','最多核对 100 张正数单据，精确到小数点后六位。仅有一种金额组合也需核实。工具按照你输入的附言核对，不鉴别凭据真伪，不会自动记账或保存输入。'],
+ help2:['No fees, partial payments, currency conversions or competition between different payments are considered. To avoid sharing sensitive data, use invoice aliases. The downloaded JSON contains the IDs and amounts you entered.','不计算手续费、部分付款、汇率转换或多笔收款争用同一单据的情形。请使用化名，下载的 JSON 包含输入的编号及金额。'],
+ repo:['Source & batch tools ↗','源代码和批量工具 ↗'],credit:['Ledger Wren · Free browser edition · Works offline','Ledger Wren · 免费网页版 · 可离线运行'],
+ many:['Needs evidence','待补凭据'],one:['Check reference','核实凭据'],none:['No match','暂无匹配'],confirmed:['Reference fits','凭据吻合'],edit:['Editing','编辑中'],invalid:['Check input','检查输入'],
+ waiting:['Ready when you are','等待核对'],prompt:['Enter the payment and the open items, then select Find matches.','输入收款及单据后点击“查找匹配”。'],
+ dup:['Repeated invoice ID','单据编号重复'],bad:['Check the amount. Use positive numbers with up to six decimal places, no thousands separators.','请填写正数金额，最多六位小数，不含千分位符。'],
+ badrow:['Check invoice row','请检查单据行'],size:['Enter 1 to 100 invoices.','请输入 1 至 100 张单据。'],wrong:['The reference must name one or two different open IDs that add up exactly.','请核对附言，须为一或两个不同的已录入编号且合计金额相等。'],
+ manual:['No invoice is marked paid automatically.','工具不自动核销任何单据。'],short:['Check the customer, period, currency and fees before widening the search.','请先核对客户、账期、币种及扣费。'],toomany:['Showing the first 30 options. Save JSON for every candidate.','显示前 30 组，完整候选见 JSON 文件。']
+};
+let zh=location.hash==='#zh',report=null;
+const t=k=>copy[k][zh?1:0],id=byId;
+const example=byId('invoices').value;
+const ordered=(a,b)=>a<b?-1:a>b?1:0;
+function parse(s){
+ const x=s.trim();
+ if(!/^\d{1,20}(?:\.\d{1,6})?$/.test(x))throw Error(t('bad'));
+ const [w,f='']=x.split('.'), value=BigInt(w)*1000000n+BigInt(f.padEnd(6,'0'));
+ if(value===0n)throw Error(t('bad'));return value;
+}
+function dec(n){const f=String(n%1000000n).padStart(6,'0').replace(/0+$/,'').padEnd(2,'0');return String(n/1000000n)+'.'+f}
+function readBills(){
+ const m=new Map();
+ byId('invoices').value.split(/\r?\n/).forEach((s,i)=>{
+  if(!s.trim())return;
+  const pair=s.trim().match(/^([^\s,|，]{1,48})(?:\s*[,，]\s*|\s+)(\d{1,20}(?:\.\d{1,6})?)$/u);
+  if(!pair)throw Error(t('badrow')+' '+(i+1));
+  if(m.has(pair[1]))throw Error(t('dup')+' · '+pair[1]);
+  m.set(pair[1],parse(pair[2]));
+ });
+ if(!m.size||m.size>100)throw Error(t('size'));return m;
+}
+function candidates(m,n){
+ const keys=Array.from(m.keys()).sort(ordered),out=[];
+ keys.forEach(k=>{if(m.get(k)===n)out.push([k])});
+ keys.forEach((k,i)=>keys.slice(i+1).forEach(q=>{if(m.get(k)+m.get(q)===n)out.push([k,q])}));
+ return out;
+}
+function write(k,s){byId(k).textContent=s}
+function element(tag,s,cn){let el=document.createElement(tag);el.textContent=s;if(cn)el.className=cn;return el}
+function renderPair(ids,m,n,selected){
+ const card=element('div','','ticket'+(selected?' confirm':''));
+ const row=element('div','','line'),band=element('div','','strip');
+ ids.forEach((k,i)=>{
+  if(i)row.append(element('span','+'));
+  row.append(element('b',k),element('span',dec(m.get(k))));
+  const amt=m.get(k),pct=Number(amt*100000n/n)/1000;
+  const seg=element('div','');seg.style.flexBasis=pct+'%';
+  const text=dec(amt);seg.title=k+' · '+text;
+  if(pct>=24&&text.length<9)seg.append(element('span',text));
+  else seg.append(element('small',k.length<7?k:'·'));
+  band.append(seg);
+ });
+ row.append(element('span','= '+dec(n),'tot'));
+ band.setAttribute('aria-hidden','true');card.append(row,band);byId('pairs').append(card);
+}
+function status(name,state){write('state',t(name));id('state').dataset.state=state}
+function count(){
+ const n=byId('invoices').value.split(/\r?\n/).filter(l=>l.trim()).length;
+ write('n',n+' / 100');
+ byId('use').hidden=!(byId('sum').value==='12.00'&&byId('invoices').value.split('\n').sort().join('\n')===example.split('\n').sort().join('\n')&&!byId('refs').value.trim());
+}
+function invalidate(msg=''){
+ count();report=null;byId('export').disabled=true;write('alert',msg);write('pairs','');
+ status(msg?'invalid':'edit',msg?'error':'unknown');
+ write('result',msg?t('invalid'):t('waiting'));write('text',msg||t('prompt'));
+ write('hold','');write('why',t('manual'));byId('reverse').disabled=!byId('invoices').value.trim()
+}
+function go(){
+ try{
+  const n=parse(byId('sum').value),m=readBills(),opts=candidates(m,n),asset=byId('asset').value;
+  const input=byId('refs').value.trim(),ref=input?input.split(/(?:\s*[,，]\s*|\s+)/).sort(ordered):[];
+  if(ref.length&&!opts.some(a=>a.length===ref.length&&a.every((v,i)=>ref[i]===v)))throw Error(t('wrong'));
+  const held=[...m.keys()].sort(ordered).filter(k=>!ref.includes(k)),many=opts.length>1;
+  count();write('alert','');write('pairs','');
+  byId('export').disabled=false;byId('reverse').disabled=false;
+  status(ref.length?'confirmed':many?'many':opts.length?'one':'none',ref.length?'verified':many?'many':'unknown');
+  const amount=dec(n)+' '+asset;
+  write('result',ref.length?(zh?'凭据对应 '+ref.join(' + '):'Reference selects '+ref.join(' + ')):(zh?opts.length+' 组金额吻合':opts.length+' exact '+(opts.length===1?'match':'matches')));
+  write('text',ref.length?(zh?'合计 '+amount+'。其他候选仍待核实。':'The selected IDs account for '+amount+'. All other invoices remain open.'):(many?(zh?'下列每组均等于 '+amount+'，仅凭金额无法选定。':'Each option totals '+amount+'. The amount alone cannot tell them apart.'):opts.length?(zh?'合计 '+amount+'，仍请核实付款附言。':'The sum is '+amount+'. Check the payment reference before recording it.'):t('short')));
+  (ref.length?[ref]:opts.slice(0,30)).forEach(p=>renderPair(p,m,n,!!ref.length));
+  write('why',ref.length?(zh?'仅根据你提供的凭据选中，不验证来源。':'Selection follows your reference. Its authenticity is not checked.'):opts.length>30?t('toomany'):many?(zh?'先不要核销。请对照付款附言，未确认前保留全部单据。':'Keep every invoice open until a verified reference identifies the right ones.'):t('manual'));
+  write('hold',zh?'待核实 '+held.length+' / '+m.size+' 张':held.length+' of '+m.size+' still open');
+  report={currency:asset,payment:dec(n),invoices:[...m.keys()].sort(ordered).map(k=>({id:k,amount:dec(m.get(k))})),candidates:opts,reference_supplied_by_user:ref,held_for_review:held};
+  return true;
+ }catch(e){invalidate(e.message);return false}
+}
+function localize(){
+ document.documentElement.lang=zh?'zh-CN':'en';
+ document.querySelectorAll('[data-t]').forEach(x=>x.textContent=t(x.dataset.t));
+ write('lang',zh?'English':'中文');byId('asset').setAttribute('aria-label',zh?'币种':'Currency');
+ document.title=zh?'Paircheck · 收款核对':'Paircheck · Invoice matching';
+}
+byId('form').addEventListener('submit',e=>{e.preventDefault();if(go()&&matchMedia('(max-width:720px)').matches)byId('review').scrollIntoView({block:'start'})});
+byId('form').addEventListener('input',()=>invalidate());
+byId('reset').onclick=()=>{HTMLFormElement.prototype.reset.call(byId('form'));go()};
+byId('clear').onclick=()=>{for(const k of ['sum','invoices','refs'])byId(k).value='';invalidate();byId('sum').focus()};
+byId('lang').onclick=()=>{zh=!zh;localize();if(report||byId('alert').textContent)go();else invalidate()};
+byId('reverse').onclick=()=>{const a=byId('invoices');a.value=a.value.split('\n').reverse().join('\n');go()};
+byId('use').onclick=()=>{byId('refs').value='C, D';go()};
+byId('export').onclick=()=>{if(!report)return;
+ const u=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'}));
+ const el=document.createElement('a');el.href=u;el.download='paircheck.json';el.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+};
+localize();go();
+</script>
+</body>
+</html>

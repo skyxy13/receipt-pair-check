@@ -134,6 +134,7 @@ html:lang(zh-CN) h1{letter-spacing:-.025em;font-size:clamp(34px,4.2vw,51px)}
 <main>
 <h1 id="pageTitle" data-t="title">Which invoices add up?</h1>
 <p class="lead" id="lead" data-t="intro">Check one payment against open invoices from the same customer, in the same currency.</p>
+<div id="direct" hidden style="margin:0 0 16px;padding:12px 16px;border-left:4px solid #2053bb;background:white;font-size:14px"><a href="https://github.com/skyxy13/receipt-pair-check/issues/3" rel="noreferrer" data-t="desk"></a></div>
 <section class="split" aria-label="Invoice matcher">
 <form id="form" novalidate>
  <div class="heading"><h2 data-t="input">Payment details</h2><button type="button" id="reset" class="quiet" data-t="reset">Reset example</button></div>
@@ -177,7 +178,9 @@ D     4.00</textarea>
 <script>
 'use strict';
 const byId=id=>document.getElementById(id);
+byId('direct').hidden=Date.now()>=Date.parse('2026-12-29T13:02:00Z');
 const copy={
+ desk:['Check 20 Base payments · 10.10 USDC per batch · Order by 13:02 UTC ↗','核对 20 笔 Base 转账 · 每批 10.10 USDC · 北京时间 21:02 前接单 ↗'],
  local:['Local only · No uploads','仅在本机处理，不上传'],
  title:['Which invoices add up?','这笔钱对应哪些单据？'],
  intro:['Check one payment against open invoices from the same customer, in the same currency.','输入一笔收款和同一客户、同一币种的待核单据，查看所有单张或两张组合。'],

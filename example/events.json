@@ -1,0 +1,87 @@
+{
+  "chain_id": 8453,
+  "checked_utc": "2026-12-29T12:44:54+00:00",
+  "contracts": {
+    "USDC": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "USDT": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2"
+  },
+  "sources": [
+    "https://mainnet.base.org",
+    "https://base-rpc.publicnode.com"
+  ],
+  "scope": "Transfer and Approval only. Recipient-level gross incoming transfers. Unconfirmed or inconsistent receipts are unresolved.",
+  "receipts": {
+    "0x32fa66e72aa0ea757ac76c193ca72083ee48ee5f290e74348a46358363196d7f": {
+      "hash": "0x32fa66e72aa0ea757ac76c193ca72083ee48ee5f290e74348a46358363196d7f",
+      "success": true,
+      "block": 76455990,
+      "blockhash": "0xd48ea1943eeae46f12d892affcd53df7775aaa7bc81c8e18747f0973c65aabbd",
+      "events": [
+        {
+          "contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "kind": "approval",
+          "sender": "0x6c393f3c17e4aca610053db1ff39845adc870058",
+          "recipient": "0xd6b1327f751024b5e3978d4d76773316f0041426",
+          "amount": 452,
+          "idx": 30
+        }
+      ]
+    },
+    "0x93592702e3deecddff0535141703615e077f43c58a51ca7e127513804b73f3cc": {
+      "hash": "0x93592702e3deecddff0535141703615e077f43c58a51ca7e127513804b73f3cc",
+      "success": true,
+      "block": 76456099,
+      "blockhash": "0xa67d8e2b8d1aa21ae288a9afda6c6b6a33fd191ba6241c4ea2a4a023d02e68ab",
+      "events": [
+        {
+          "contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "kind": "transfer",
+          "sender": "0xd6b1327f751024b5e3978d4d76773316f0041426",
+          "recipient": "0x6709f4f58b8fa178ded5195b28068eab806d1dcb",
+          "amount": 10,
+          "idx": 48
+        },
+        {
+          "contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "kind": "transfer",
+          "sender": "0xd6b1327f751024b5e3978d4d76773316f0041426",
+          "recipient": "0x545cba516762b837586413725860e669763a6fd7",
+          "amount": 442,
+          "idx": 49
+        }
+      ]
+    },
+    "0xc947ac2f3d08d80fbb85e03e61905a9983518d239179ea2b5d4c8b22d96b4eab": {
+      "hash": "0xc947ac2f3d08d80fbb85e03e61905a9983518d239179ea2b5d4c8b22d96b4eab",
+      "success": true,
+      "block": 76456006,
+      "blockhash": "0xa5d1a89e1640fb13a56e4310ceb38513d49c149e55af3df0f7a9e146141a4736",
+      "events": [
+        {
+          "contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "kind": "transfer",
+          "sender": "0x6c393f3c17e4aca610053db1ff39845adc870058",
+          "recipient": "0xd6b1327f751024b5e3978d4d76773316f0041426",
+          "amount": 452,
+          "idx": 19
+        }
+      ]
+    },
+    "0xd007d0dce8540fec572199c6ec29dc13c76ed366a29785b3e3328b5fb3613d7a": {
+      "hash": "0xd007d0dce8540fec572199c6ec29dc13c76ed366a29785b3e3328b5fb3613d7a",
+      "success": true,
+      "block": 76460530,
+      "blockhash": "0x728a8fcfb689ffbcf9f6b8d68896733e0149cd5f3bff72ac9a36e57f5132d456",
+      "events": [
+        {
+          "contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "kind": "transfer",
+          "sender": "0xb7d5480af4e48ec1ea1e057fbc8349caace3ce36",
+          "recipient": "0x6c393f3c17e4aca610053db1ff39845adc870058",
+          "amount": 250000,
+          "idx": 89
+        }
+      ]
+    }
+  }
+}

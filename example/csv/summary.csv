@@ -1,0 +1,6 @@
+﻿payment_id,party,asset,amount,status,candidate_count,first_options,also_used_by,options_omitted
+P01,C17,CNY,150.000000,shared,1,"[[""N101"",""N102"",""N103""]]","[""P02""]",0
+P02,C17,CNY,70.000000,shared,1,"[[""N102"",""N103""]]","[""P01""]",0
+P03,C88,EUR,40.000000,ambiguous,2,"[[""F101"",""F102""],[""F103"",""F104""]]",[],0
+P04,C09,USDC,0.300001,single_candidate,1,"[[""U1"",""U2""]]",[],0
+P05,C88,CNY,40.000000,no_match,0,[],[],0

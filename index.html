@@ -119,26 +119,25 @@ form[data-dual="true"] .btns{margin-top:12px}
 .switch+.row{margin-top:12px}
 .heading{gap:8px;flex-wrap:wrap}
 #text,.tag,#why{overflow-wrap:anywhere;min-width:0}
-#batch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 2px 0;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-#direct{margin:0 0 18px;border-radius:12px;background:white;border:1px solid var(--soft);padding:0;color:var(--ink)}
-#direct summary{display:flex;align-items:center;gap:14px;padding:14px 18px;justify-content:space-between;width:100%;font-weight:600;cursor:pointer}
-#direct summary::-webkit-details-marker{display:none}
-#direct summary:focus-visible{outline:3px solid #3971e4;outline-offset:4px;border-radius:9px}
-#direct summary span:last-child{color:var(--blue);font-size:13px;display:inline-flex;gap:7px;align-items:center}
-#direct summary span:last-child:after{content:'+';font:19px/1 var(--mono)}
-#direct[open] summary span:last-child:after{content:'−'}
-#direct .sample{border-top:1px dashed #b2c4d0;display:grid;grid-template-columns:1.05fr 1fr;gap:25px;padding:22px}
-#direct h2{line-height:1.25}
-#direct p{color:#415969;margin-top:9px}
-#direct .money{background:#f1f6fa;border-radius:10px;padding:15px;min-width:0;align-self:start}
-#direct .money div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-#direct .money div+div{margin-top:7px}
-#direct .money strong{font:600 15px var(--mono)}
-#direct .money div:last-child{border-top:1px solid #b4c9d5;padding-top:9px;color:var(--green)}
-#direct .evidence{display:flex;gap:11px 16px;flex-wrap:wrap;padding-top:14px;font-size:13px}
-#direct .request{margin-top:16px;display:inline-flex;align-items:center;color:white;background:var(--blue);padding:10px 16px;border-radius:7px}
-#direct .request:hover{background:#143f96}
-@media(max-width:720px){#direct summary{display:block;padding:12px 14px}#direct summary span:last-child{display:flex;margin-top:4px}#direct .sample{grid-template-columns:minmax(0,1fr);padding:14px;gap:18px}#direct .money{padding:12px}#direct .money div{font-size:13px}#direct .money strong{font-size:14px}#direct p{font-size:14px}}
+.offer{margin:0 0 18px;border-radius:12px;background:white;border:1px solid var(--soft);padding:0;color:var(--ink)}
+#batch{margin:20px 0 0} .offer summary{display:flex;align-items:center;gap:14px;padding:14px 18px;justify-content:space-between;width:100%;font-weight:600;cursor:pointer}
+.offer summary::-webkit-details-marker{display:none}
+.offer summary:focus-visible{outline:3px solid #3971e4;outline-offset:4px;border-radius:9px}
+.offer summary span:last-child{color:var(--blue);font-size:13px;display:inline-flex;gap:7px;align-items:center}
+.offer summary span:last-child:after{content:'+';font:19px/1 var(--mono)}
+.offer[open] summary span:last-child:after{content:'−'}
+.offer .sample{border-top:1px dashed #b2c4d0;display:grid;grid-template-columns:1.05fr 1fr;gap:25px;padding:22px}
+.offer h2{line-height:1.25}
+.offer p{color:#415969;margin-top:9px}
+.offer .money{background:#f1f6fa;border-radius:10px;padding:15px;min-width:0;align-self:start}
+.offer .money div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.offer .money div+div{margin-top:7px}
+.offer .money strong{font:600 15px var(--mono)}
+.offer .money div:last-child{border-top:1px solid #b4c9d5;padding-top:9px;color:var(--green)}
+.offer .evidence{display:flex;gap:11px 16px;flex-wrap:wrap;padding-top:14px;font-size:13px}
+.offer .request{margin-top:16px;display:inline-flex;align-items:center;color:white;background:var(--blue);padding:10px 16px;border-radius:7px}
+.offer .request:hover{background:#143f96}
+@media(max-width:720px){.offer summary{display:block;padding:12px 14px}.offer summary span:last-child{display:flex;margin-top:4px}.offer .sample{grid-template-columns:minmax(0,1fr);padding:14px;gap:18px}.offer .money{padding:12px}.offer .money div{font-size:13px}.offer .money strong{font-size:14px}.offer p{font-size:14px}}
 @media(max-width:460px){.amounts.dual{gap:7px}.amounts.dual #sum,#second{font-size:18px}.comparison{gap:6px;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr)}.dualamt{font-size:12px}.tickets b{font-size:14px;min-width:23px;padding:5px 6px}.tickets{gap:4px}.switch{gap:5px}.switch button{font-size:13px}}
 html:lang(zh-CN) h1{letter-spacing:-.025em;font-size:clamp(34px,4.2vw,51px)}
 @media(max-width:840px){form,aside{padding:24px 22px}main{padding-top:30px}.split{grid-template-columns:.94fr 1.06fr}}
@@ -153,7 +152,7 @@ html:lang(zh-CN) h1{letter-spacing:-.025em;font-size:clamp(34px,4.2vw,51px)}
 <main>
 <h1 id="pageTitle" data-t="title">Which invoices add up?</h1>
 <p class="lead" id="lead" data-t="intro">Check one payment against open invoices from the same customer, in the same currency.</p>
-<details id="direct">
+<details class="offer" id="direct">
  <summary><span data-t="desk">Check a batch of Base payments · 10 USDC</span><span data-t="see">See a real receipt</span></summary>
  <div class="sample">
   <div>
@@ -210,7 +209,31 @@ D     4.00</textarea>
  <div id="ledger"><span id="hold"></span><button id="export" class="quiet" data-t="export">Save JSON ↓</button></div>
 </aside>
 </section>
-<div id="batch"><span data-t="batch"></span><a href="https://github.com/skyxy13/receipt-pair-check#larger-batches" rel="noreferrer" data-t="kit"></a></div>
+<details class="offer" id="batch">
+ <summary><span data-t="batch"></span><span data-t="kit"></span></summary>
+ <div class="sample">
+  <div>
+   <h2 data-t="batchTitle"></h2>
+   <p data-t="batchStory"></p>
+   <div class="evidence">
+    <a href="https://github.com/skyxy13/receipt-pair-check/blob/main/example/csv/open-items.csv" rel="noreferrer" data-t="openFile"></a>
+    <a href="https://github.com/skyxy13/receipt-pair-check/blob/main/example/csv/incoming.csv" rel="noreferrer" data-t="payFile"></a>
+    <a href="https://github.com/skyxy13/receipt-pair-check/blob/main/example/csv/summary.csv" rel="noreferrer" data-t="batchCSV"></a>
+    <a href="https://github.com/skyxy13/receipt-pair-check/blob/main/example/csv/detail.json" rel="noreferrer" data-t="batchJSON"></a>
+   </div>
+   <p data-t="scopeCSV"></p>
+   <a id="csvInquiry" class="request" href="https://github.com/skyxy13/receipt-pair-check/issues/new?template=csv-request.md" rel="noreferrer" data-t="askCSV"></a>
+  </div>
+  <div>
+   <div class="money">
+    <div><span data-t="sale1"></span><strong>80 + 50 + 20</strong></div>
+    <div><span data-t="sale2"></span><strong>50 + 20</strong></div>
+    <div><span data-t="saleOverlap"></span><strong>N102 + N103</strong></div>
+   </div>
+   <p data-t="csvPrivacy"></p>
+  </div>
+ </div>
+</details>
 <details><summary data-t="limits">What does this check cover?</summary>
 <p data-t="help">Checks single invoices and pairs among up to 100 positive open amounts. Exact decimal math to six places. A single candidate still needs confirmation. The reference is supplied by you and is not authenticated here. Nothing is saved or posted to a ledger.</p>
 <p data-t="help2"></p>
@@ -221,6 +244,8 @@ D     4.00</textarea>
 'use strict';
 const byId=id=>document.getElementById(id);
 byId('direct').open=['#receipts','#receipts-zh'].includes(location.hash);
+const batchStart=['#csv','#csv-zh'].includes(location.hash);
+byId('batch').open=batchStart;
 const copy={
  desk:['Check up to 20 Base payments · 10 USDC per batch','10 USDC 核对至多 20 笔 Base 收款'],
  see:['See a real receipt','查看实收样例'],
@@ -243,18 +268,26 @@ const copy={
  compare:['＋ Compare two payments','＋ 核对两笔收款'],single:['← One payment','← 核对单笔'],
  dualLead:['Can both payments be matched without using an invoice twice? Use one customer and currency.','只用同一客户、同一币种的单据，看看能否同时匹配两笔收款，每张单据只算一次。'],
  dualNote:['Each payment can cover one or two invoices. This comparison uses amounts alone.','每笔可对应一或两张单据。双笔模式只比较金额，不使用附言。'],
- batch:['Working with CSV files or three-invoice payments?','需要批量核对 CSV 或每笔匹配三张单据？'],kit:['Offline batch kit · 2.49 USDC ↗','离线批量工具 · 2.49 USDC ↗'],
+ batch:['Match your CSV exports offline · 12 USDC','按你的 CSV 表头定制离线核对脚本 · 12 USDC'],
+ kit:['Compare sample files','看输入和结果样例'],
+ batchTitle:['Can you apply both receipts?','两笔收款能同时核销吗？'],
+ batchStory:['In this example, the same customer pays ¥150 and ¥70. Each payment has one exact match. Both would use invoices N102 and N103. Keep both payments open for review.','样例里，同一客户付了 150 元和 70 元。各自只有一组匹配，但两组都用到了 N102 和 N103。两笔都要留待核实。'],
+ openFile:['Invoices ↗','未收单据 ↗'],payFile:['Payments ↗','收款流水 ↗'],batchCSV:['Review CSV ↗','核对结果 CSV ↗'],batchJSON:['Details JSON ↗','明细 JSON ↗'],
+ scopeCSV:['Ledger Wren (AI) adapts an offline Python script to one pair of UTF-8 CSV layouts. Match up to three invoices per payment, grouped by customer and currency. Get a summary CSV and details in JSON.','AI 助手 Ledger Wren 可按一套 UTF-8 单据表和流水表的格式定制离线 Python 脚本。按客户和币种分组，每笔最多匹配三张单据，导出 CSV 汇总和 JSON 明细。'],
+ askCSV:['Ask about your columns ↗','咨询表头适配 ↗'],
+ sale1:['P01 · ¥150','P01 · 150 元'],sale2:['P02 · ¥70','P02 · 70 元'],saleOverlap:['Shared invoices','重复使用的单据'],
+ csvPrivacy:['GitHub requests and delivery are public. Use made-up column names and rows only. Keep actual records on your device. Agree on scope and timing first. Pay 12 USDC on Base after review.','咨询和交付均在 GitHub 公开进行。仅提供虚构的表头和示例行，真实账单留在本机。先约定范围和交期，验收后通过 Base 支付 12 USDC。'],
  conflict:['Invoice overlap','单据冲突'],fits:['Check evidence','核实凭据'],missing:['No match for one or both payments','至少一笔未找到匹配'],
  incompatible:['No way to match both','无法同时匹配两笔'],overlapHint:['Each option uses an invoice twice. Check the remittance notes and look for missing invoices.','每种搭配都会重复使用单据。请核对付款附言并检查是否缺少单据。'],
  dualWhy:['One compatible assignment still needs a verified reference for each payment.','即使只有一种分配方式，也需分别核对两笔的付款凭据。'],
- repo:['Source & batch tools ↗','源代码和批量工具 ↗'],credit:['Ledger Wren · Free browser edition · Works offline','Ledger Wren · 免费网页版 · 可离线运行'],
+ repo:['Source & examples ↗','源代码和样例 ↗'],credit:['Ledger Wren · Free browser edition · Works offline','Ledger Wren · 免费网页版 · 可离线运行'],
  many:['Needs evidence','待补凭据'],one:['Check reference','核实凭据'],none:['No match','暂无匹配'],confirmed:['Reference fits','凭据吻合'],edit:['Editing','编辑中'],invalid:['Check input','检查输入'],
  waiting:['Ready when you are','等待核对'],prompt:['Enter the payment and the open items, then select Find matches.','输入收款及单据后点击“查找匹配”。'],
  dup:['Repeated invoice ID','单据编号重复'],bad:['Check the amount. Use positive numbers with up to six decimal places, no thousands separators.','请填写正数金额，最多六位小数，不含千分位符。'],
  badrow:['Check invoice row','请检查单据行'],size:['Enter 1 to 100 invoices.','请输入 1 至 100 张单据。'],wrong:['The reference must name one or two different open IDs that add up exactly.','请核对附言，须为一或两个不同的已录入编号且合计金额相等。'],
  manual:['No invoice is marked paid automatically.','工具不自动核销任何单据。'],short:['Check the customer, period, currency and fees before widening the search.','请先核对客户、账期、币种及扣费。'],toomany:['Showing the first 30 options. Save JSON for every candidate.','显示前 30 组，完整候选见 JSON 文件。']
 };
-let zh=['#zh','#overlap-zh','#receipts-zh'].includes(location.hash),report=null,dual=['#overlap','#overlap-zh'].includes(location.hash);
+let zh=['#zh','#overlap-zh','#receipts-zh','#csv-zh'].includes(location.hash),report=null,dual=['#overlap','#overlap-zh'].includes(location.hash);
 const sampleTwo='A     756\nB     94\nC     755\nD     95';
 const t=k=>copy[k][zh?1:0],id=byId;
 const example=byId('invoices').value;
@@ -449,6 +482,7 @@ byId('export').onclick=()=>{if(!report)return;
  const el=document.createElement('a');el.href=u;el.download='paircheck.json';el.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
 };
 localize();resetSample();
+if(batchStart)requestAnimationFrame(()=>byId('batch').scrollIntoView({block:'start'}));
 </script>
 </body>
 </html>

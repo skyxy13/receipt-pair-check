@@ -1,0 +1,121 @@
+{
+  "schema": "split-bill-review/1",
+  "search_depth": 3,
+  "input": {
+    "invoices": 9,
+    "payments": 5,
+    "advice": 0
+  },
+  "counts": {
+    "ambiguous": 1,
+    "no_match": 1,
+    "shared": 2,
+    "single_candidate": 1
+  },
+  "referenced_totals": {},
+  "referenced_invoices": [],
+  "held_for_review": [
+    "F101",
+    "F102",
+    "F103",
+    "F104",
+    "N101",
+    "N102",
+    "N103",
+    "U1",
+    "U2"
+  ],
+  "quarantined_invoices": [],
+  "payments": [
+    {
+      "id": "P01",
+      "party": "C17",
+      "asset": "CNY",
+      "amount": "150.000000",
+      "state": "shared",
+      "candidate_count": 1,
+      "candidates": [
+        [
+          "N101",
+          "N102",
+          "N103"
+        ]
+      ],
+      "details_truncated": false,
+      "conflicts_with": [
+        "P02"
+      ]
+    },
+    {
+      "id": "P02",
+      "party": "C17",
+      "asset": "CNY",
+      "amount": "70.000000",
+      "state": "shared",
+      "candidate_count": 1,
+      "candidates": [
+        [
+          "N102",
+          "N103"
+        ]
+      ],
+      "details_truncated": false,
+      "conflicts_with": [
+        "P01"
+      ]
+    },
+    {
+      "id": "P03",
+      "party": "C88",
+      "asset": "EUR",
+      "amount": "40.000000",
+      "state": "ambiguous",
+      "candidate_count": 2,
+      "candidates": [
+        [
+          "F101",
+          "F102"
+        ],
+        [
+          "F103",
+          "F104"
+        ]
+      ],
+      "details_truncated": false
+    },
+    {
+      "id": "P04",
+      "party": "C09",
+      "asset": "USDC",
+      "amount": "0.300001",
+      "state": "single_candidate",
+      "candidate_count": 1,
+      "candidates": [
+        [
+          "U1",
+          "U2"
+        ]
+      ],
+      "details_truncated": false
+    },
+    {
+      "id": "P05",
+      "party": "C88",
+      "asset": "CNY",
+      "amount": "40.000000",
+      "state": "no_match",
+      "candidate_count": 0,
+      "candidates": [],
+      "details_truncated": false
+    }
+  ],
+  "note": "Only nonconflicting references in the operator-verified advice file contribute to totals. Review all other rows. No ledger was changed.",
+  "states": {
+    "verified": "One externally confirmed reference, no other confirmed claim on its items.",
+    "advice_conflict": "Two or more confirmed references use the same invoice. Check the references.",
+    "ambiguous": "Multiple exact combinations, retain every option for review.",
+    "shared": "The only local option overlaps a candidate for another unresolved payment.",
+    "single_candidate": "One unshared local candidate. Check bank evidence before applying.",
+    "no_match": "No subset in the configured size range."
+  }
+}

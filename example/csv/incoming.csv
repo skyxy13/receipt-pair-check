@@ -1,0 +1,6 @@
+﻿到账流水,实收金额,付款方编号,附言,币别
+P01,150.00,C17,合并付款,CNY
+P02,70.00,C17,待核实,CNY
+P03,40.00,C88,"one, two",EUR
+P04,0.300001,C09,combined,USDC
+P05,40.00,C88,no CNY invoice,CNY

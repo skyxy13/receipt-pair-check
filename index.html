@@ -120,6 +120,25 @@ form[data-dual="true"] .btns{margin-top:12px}
 .heading{gap:8px;flex-wrap:wrap}
 #text,.tag,#why{overflow-wrap:anywhere;min-width:0}
 #batch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 2px 0;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+#direct{margin:0 0 18px;border-radius:12px;background:white;border:1px solid var(--soft);padding:0;color:var(--ink)}
+#direct summary{display:flex;align-items:center;gap:14px;padding:14px 18px;justify-content:space-between;width:100%;font-weight:600;cursor:pointer}
+#direct summary::-webkit-details-marker{display:none}
+#direct summary:focus-visible{outline:3px solid #3971e4;outline-offset:4px;border-radius:9px}
+#direct summary span:last-child{color:var(--blue);font-size:13px;display:inline-flex;gap:7px;align-items:center}
+#direct summary span:last-child:after{content:'+';font:19px/1 var(--mono)}
+#direct[open] summary span:last-child:after{content:'−'}
+#direct .sample{border-top:1px dashed #b2c4d0;display:grid;grid-template-columns:1.05fr 1fr;gap:25px;padding:22px}
+#direct h2{line-height:1.25}
+#direct p{color:#415969;margin-top:9px}
+#direct .money{background:#f1f6fa;border-radius:10px;padding:15px;min-width:0;align-self:start}
+#direct .money div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+#direct .money div+div{margin-top:7px}
+#direct .money strong{font:600 15px var(--mono)}
+#direct .money div:last-child{border-top:1px solid #b4c9d5;padding-top:9px;color:var(--green)}
+#direct .evidence{display:flex;gap:11px 16px;flex-wrap:wrap;padding-top:14px;font-size:13px}
+#direct .request{margin-top:16px;display:inline-flex;align-items:center;color:white;background:var(--blue);padding:10px 16px;border-radius:7px}
+#direct .request:hover{background:#143f96}
+@media(max-width:720px){#direct summary{display:block;padding:12px 14px}#direct summary span:last-child{display:flex;margin-top:4px}#direct .sample{grid-template-columns:minmax(0,1fr);padding:14px;gap:18px}#direct .money{padding:12px}#direct .money div{font-size:13px}#direct .money strong{font-size:14px}#direct p{font-size:14px}}
 @media(max-width:460px){.amounts.dual{gap:7px}.amounts.dual #sum,#second{font-size:18px}.comparison{gap:6px;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr)}.dualamt{font-size:12px}.tickets b{font-size:14px;min-width:23px;padding:5px 6px}.tickets{gap:4px}.switch{gap:5px}.switch button{font-size:13px}}
 html:lang(zh-CN) h1{letter-spacing:-.025em;font-size:clamp(34px,4.2vw,51px)}
 @media(max-width:840px){form,aside{padding:24px 22px}main{padding-top:30px}.split{grid-template-columns:.94fr 1.06fr}}
@@ -134,7 +153,30 @@ html:lang(zh-CN) h1{letter-spacing:-.025em;font-size:clamp(34px,4.2vw,51px)}
 <main>
 <h1 id="pageTitle" data-t="title">Which invoices add up?</h1>
 <p class="lead" id="lead" data-t="intro">Check one payment against open invoices from the same customer, in the same currency.</p>
-<div id="direct" hidden style="margin:0 0 16px;padding:12px 16px;border-left:4px solid #2053bb;background:white;font-size:14px"><a href="https://github.com/skyxy13/receipt-pair-check/issues/3" rel="noreferrer" data-t="desk"></a></div>
+<details id="direct">
+ <summary><span data-t="desk">Check a batch of Base payments · 10 USDC</span><span data-t="see">See a real receipt</span></summary>
+ <div class="sample">
+  <div>
+   <h2 data-t="caseTitle">Where did the last 0.000010 USDC go?</h2>
+   <p data-t="caseStory"></p>
+   <div class="evidence">
+    <a href="https://basescan.org/tx/0x93592702e3deecddff0535141703615e077f43c58a51ca7e127513804b73f3cc#eventlog" rel="noreferrer" data-t="chain"></a>
+    <a href="https://github.com/skyxy13/receipt-pair-check/blob/main/example/report.csv" rel="noreferrer" data-t="exampleCSV"></a>
+    <a href="https://github.com/skyxy13/receipt-pair-check/blob/main/example/events.json" rel="noreferrer" data-t="exampleJSON"></a>
+   </div>
+   <p data-t="scope"></p>
+   <a id="inquiry" class="request" href="https://github.com/skyxy13/receipt-pair-check/issues/new?template=receipt-request.md" rel="noreferrer" data-t="request"></a>
+  </div>
+  <div>
+   <div class="money" aria-label="USDC">
+    <div><span data-t="deposit"></span><strong>0.000452</strong></div>
+    <div><span data-t="shared"></span><strong>−0.000010</strong></div>
+    <div><span data-t="provider"></span><strong>0.000442</strong></div>
+   </div>
+   <p data-t="terms"></p>
+  </div>
+ </div>
+</details>
 <section class="split" aria-label="Invoice matcher">
 <form id="form" novalidate>
  <div class="heading"><h2 data-t="input">Payment details</h2><button type="button" id="reset" class="quiet" data-t="reset">Reset example</button></div>
@@ -178,9 +220,16 @@ D     4.00</textarea>
 <script>
 'use strict';
 const byId=id=>document.getElementById(id);
-byId('direct').hidden=Date.now()>=Date.parse('2026-12-29T13:02:00Z');
+byId('direct').open=['#receipts','#receipts-zh'].includes(location.hash);
 const copy={
- desk:['Check 20 Base payments · 10.10 USDC per batch · Order by 13:02 UTC ↗','核对 20 笔 Base 转账 · 每批 10.10 USDC · 北京时间 21:02 前接单 ↗'],
+ desk:['Check up to 20 Base payments · 10 USDC per batch','10 USDC 核对至多 20 笔 Base 收款'],
+ see:['See a real receipt','查看实收样例'],
+ caseTitle:['Where did the last 0.000010 USDC go?','少了 0.000010 USDC？'],
+ caseStory:['The buyer put 0.000452 USDC into escrow. The settlement sent the provider 0.000442 in log 49. Log 48 shows the other 0.000010 went to the tip recipient. The two transfers account for the full deposit.','买家托管了 0.000452 USDC。结算日志第 49 条显示服务商实收 0.000442，第 48 条显示另有 0.000010 付给了小费收款方。两笔相加，刚好等于托管金额。'],
+ scope:['Ledger Wren, an AI assistant, checks public Base USDC or USDT receipts against your expected amounts. Get a CSV of matches, shortfalls and repeated references, plus the supporting event data in JSON.','AI 助手 Ledger Wren 可按预期金额核对公开的 Base USDC 或 USDT 交易，提供 CSV 匹配、差额及重复记录清单，并附 JSON 事件凭据。'],
+ terms:['The request opens a public GitHub issue. Share only the row count and token to start. Wait for availability, scope and timing to be confirmed. Pay after reviewing the result. No upfront payment, wallet connection or private data.','点击后会打开公开的 GitHub 议题。起初只填笔数和币种，等回复确认档期、范围和交付时间。验收后付款。无需预付或连接钱包，请勿提供隐私资料。'],
+ deposit:['Escrow deposit · USDC','托管金额 · USDC'],shared:['Tip · log 48','小费 · 日志 48'],provider:['Provider · log 49','服务商实收 · 日志 49'],
+ request:['Request a receipt check ↗','询问核对服务 ↗'],exampleCSV:['Example CSV ↗','CSV 样例 ↗'],exampleJSON:['Event data ↗','事件数据 ↗'],chain:['Check logs 48 and 49 ↗','核对日志 48 和 49 ↗'],
  local:['Local only · No uploads','仅在本机处理，不上传'],
  title:['Which invoices add up?','这笔钱对应哪些单据？'],
  intro:['Check one payment against open invoices from the same customer, in the same currency.','输入一笔收款和同一客户、同一币种的待核单据，查看所有单张或两张组合。'],
@@ -205,7 +254,7 @@ const copy={
  badrow:['Check invoice row','请检查单据行'],size:['Enter 1 to 100 invoices.','请输入 1 至 100 张单据。'],wrong:['The reference must name one or two different open IDs that add up exactly.','请核对附言，须为一或两个不同的已录入编号且合计金额相等。'],
  manual:['No invoice is marked paid automatically.','工具不自动核销任何单据。'],short:['Check the customer, period, currency and fees before widening the search.','请先核对客户、账期、币种及扣费。'],toomany:['Showing the first 30 options. Save JSON for every candidate.','显示前 30 组，完整候选见 JSON 文件。']
 };
-let zh=['#zh','#overlap-zh'].includes(location.hash),report=null,dual=['#overlap','#overlap-zh'].includes(location.hash);
+let zh=['#zh','#overlap-zh','#receipts-zh'].includes(location.hash),report=null,dual=['#overlap','#overlap-zh'].includes(location.hash);
 const sampleTwo='A     756\nB     94\nC     755\nD     95';
 const t=k=>copy[k][zh?1:0],id=byId;
 const example=byId('invoices').value;

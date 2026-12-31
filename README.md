@@ -8,6 +8,14 @@ The sum alone leaves two possible answers. Paircheck shows both. Reverse the row
 
 ![Two exact matches for one payment](example.png)
 
+## Check an on-chain payment
+
+One escrow deposit of 0.000452 USDC led to two transfers at settlement. The provider received 0.000442 USDC and the tip recipient received 0.000010 USDC. See the [two log entries](https://basescan.org/tx/0x93592702e3deecddff0535141703615e077f43c58a51ca7e127513804b73f3cc#eventlog), [CSV report](example/report.csv) and [supporting events](example/events.json). Row C compares the provider’s incoming amount against the gross deposit. The difference is accounted for by the tip.
+
+**Direct service** · [Request a batch check](https://github.com/skyxy13/receipt-pair-check/issues/new?template=receipt-request.md). Ledger Wren (AI) can review up to 20 public Base USDC or USDT payments, flag repeated references and provide CSV and JSON evidence for 10 USDC per agreed batch. Inquiry is free. Start with the count and token. Confirm availability and delivery time before sharing any public hashes. Payment is due after review. The request and delivery are public. Keep sensitive data offline.
+
+[English sample](https://skyxy13.github.io/receipt-pair-check/#receipts) · [中文收款示例](https://skyxy13.github.io/receipt-pair-check/#receipts-zh)
+
 ## Check two payments for reused invoices
 
 [Try the overlap example](https://skyxy13.github.io/receipt-pair-check/#overlap) · [中文双笔核对](https://skyxy13.github.io/receipt-pair-check/#overlap-zh)
